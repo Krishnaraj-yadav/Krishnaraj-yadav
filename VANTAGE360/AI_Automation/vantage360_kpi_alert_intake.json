@@ -1,0 +1,85 @@
+{
+  "name": "VANTAGE360 KPI Alert Intake (Starter)",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "vantage360-kpi-intake",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "a01f8d4c-2c10-4f53-9b45-5ad2c0d2a001",
+      "name": "Receive KPI Payload",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        240,
+        300
+      ],
+      "webhookId": "vantage360-kpi-intake"
+    },
+    {
+      "parameters": {
+        "jsCode": "const p = $json.body ?? $json;\nconst required = ['period','revenue_mom_pct','orders_mom_pct','delivered_aov_deviation_pct','return_rate_pct','cancellation_rate_pct','pending_rate_pct','campaign_roas'];\nconst missing = required.filter(k => p[k] === undefined || p[k] === null || p[k] === '');\nif (missing.length) return [{json:{status:'INVALID_INPUT',missing_fields:missing}}];\nconst keys = required.filter(k => k !== 'period');\nconst bad = keys.filter(k => !Number.isFinite(Number(p[k])));\nif (bad.length) return [{json:{status:'INVALID_INPUT',non_numeric_fields:bad}}];\nconst k = Object.fromEntries(keys.map(key => [key,Number(p[key])]));\nconst alerts = [];\nconst add = (rule,observed,threshold,message) => alerts.push({rule,observed,threshold,message,severity:'REVIEW'});\nif(k.revenue_mom_pct <= -10) add('REVENUE_MOM_DECLINE',k.revenue_mom_pct,'<= -10%','Investigate delivered revenue; decompose into delivered order volume and AOV.');\nif(Math.abs(k.orders_mom_pct) >= 10) add('ORDER_MOVEMENT',k.orders_mom_pct,'absolute value >= 10%','Investigate total orders and status mix.');\nif(Math.abs(k.delivered_aov_deviation_pct) > 15) add('DELIVERED_AOV_DEVIATION',k.delivered_aov_deviation_pct,'absolute value > 15%','Recheck delivered revenue, order denominator and historical median.');\nif(k.return_rate_pct > 28) add('RETURN_RATE',k.return_rate_pct,'> 28%','Investigate returns by product, category, channel, region and discount band.');\nif(k.cancellation_rate_pct > 20) add('CANCELLATION_RATE',k.cancellation_rate_pct,'> 20%','Investigate cancellations and operational status mix.');\nif(k.pending_rate_pct > 20) add('PENDING_RATE',k.pending_rate_pct,'> 20%','Investigate pending orders and data freshness.');\nif(k.campaign_roas < 1) add('CAMPAIGN_ROAS',k.campaign_roas,'< 1.0x','Review spend and attribution before concluding underperformance.');\nreturn [{json:{status:'ASSESSED',period:String(p.period),kpis:k,alert_count:alerts.length,alerts,interpretation:alerts.length?'Investigation signals detected; not root-cause findings.':'No configured threshold breached.',evidence_caveat:'Thresholds are proposed starting rules. Confirm definitions, freshness and business approval before operational use.',generated_at:new Date().toISOString()}}];"
+      },
+      "id": "a01f8d4c-2c10-4f53-9b45-5ad2c0d2a002",
+      "name": "Validate & Flag KPIs",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        520,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ $json }}",
+        "options": {
+          "responseCode": 200
+        }
+      },
+      "id": "a01f8d4c-2c10-4f53-9b45-5ad2c0d2a003",
+      "name": "Return KPI Assessment",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        800,
+        300
+      ]
+    }
+  ],
+  "connections": {
+    "Receive KPI Payload": {
+      "main": [
+        [
+          {
+            "node": "Validate & Flag KPIs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate & Flag KPIs": {
+      "main": [
+        [
+          {
+            "node": "Return KPI Assessment",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "a01f8d4c-2c10-4f53-9b45-5ad2c0d2a004",
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "tags": []
+}
