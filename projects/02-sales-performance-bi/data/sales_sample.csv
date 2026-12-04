@@ -1,16 +1,241 @@
 order_id,order_date,region,category,product,quantity,unit_price,unit_cost
-S1001,2025-01-05,West,Electronics,Wireless Mouse,3,799,420
-S1002,2025-01-09,South,Home,Desk Lamp,2,1299,700
-S1003,2025-01-16,North,Fashion,Backpack,1,1899,950
-S1004,2025-02-03,West,Electronics,Keyboard,2,1499,820
-S1005,2025-02-11,East,Home,Storage Box,5,399,180
-S1006,2025-02-20,South,Fashion,Running Shoes,1,2499,1350
-S1007,2025-03-02,North,Electronics,USB Hub,4,999,510
-S1008,2025-03-14,West,Home,Office Chair,1,6499,4200
-S1009,2025-03-25,East,Electronics,Headphones,2,2199,1100
-S1010,2025-04-08,South,Home,Water Bottle,6,499,210
-S1011,2025-04-17,North,Fashion,Wallet,3,899,390
-S1012,2025-04-26,West,Electronics,Monitor,1,11999,8500
-S1013,2025-05-04,East,Home,Desk Organizer,4,699,300
-S1014,2025-05-15,South,Electronics,Webcam,2,3299,1700
-S1015,2025-05-29,North,Fashion,Jacket,1,2999,1600
+S01001,2024-01-04,West,Electronics,Wireless Mouse,1,799,420
+S01002,2024-01-11,East,Fashion,Jacket,6,2999,1600
+S01003,2024-01-18,North,Grocery,Olive Oil,3,799,470
+S01004,2024-01-25,South,Home,Desk Organizer,1,699,300
+S01005,2024-01-05,West,Beauty,Hair Dryer,6,1799,900
+S01006,2024-01-12,East,Home,Desk Lamp,3,1299,700
+S01007,2024-01-19,North,Beauty,Body Lotion,1,399,170
+S01008,2024-01-26,North,Electronics,Keyboard,6,1499,820
+S01009,2024-01-06,South,Fashion,T-Shirt,3,699,280
+S01010,2024-01-13,West,Grocery,Breakfast Cereal,1,249,130
+S01011,2024-02-20,East,Fashion,Backpack,6,1899,950
+S01012,2024-02-27,North,Grocery,Green Tea,3,349,160
+S01013,2024-02-07,South,Home,Office Chair,1,6499,4200
+S01014,2024-02-14,West,Beauty,Face Wash,6,299,120
+S01015,2024-02-21,West,Electronics,Headphones,3,2199,1100
+S01016,2024-02-01,East,Beauty,Skin Serum,1,899,420
+S01017,2024-02-08,North,Electronics,Monitor,6,11999,8500
+S01018,2024-02-15,South,Fashion,Wallet,3,899,390
+S01019,2024-02-22,West,Grocery,Coffee Pack,1,399,220
+S01020,2024-02-02,East,Home,Water Bottle,6,499,210
+S01021,2024-03-09,North,Grocery,Olive Oil,3,799,470
+S01022,2024-03-16,North,Home,Desk Organizer,1,699,300
+S01023,2024-03-23,South,Beauty,Body Lotion,6,399,170
+S01024,2024-03-03,West,Electronics,Keyboard,3,1499,820
+S01025,2024-03-10,East,Fashion,T-Shirt,1,699,280
+S01026,2024-03-17,North,Electronics,USB Hub,6,999,510
+S01027,2024-03-24,South,Fashion,Backpack,3,1899,950
+S01028,2024-03-04,West,Grocery,Protein Bar Box,1,599,320
+S01029,2024-03-11,West,Home,Storage Box,6,399,180
+S01030,2024-03-18,East,Beauty,Sunscreen,3,549,240
+S01031,2024-04-25,North,Home,Office Chair,1,6499,4200
+S01032,2024-04-05,South,Beauty,Face Wash,6,299,120
+S01033,2024-04-12,West,Electronics,Headphones,3,2199,1100
+S01034,2024-04-19,East,Fashion,Wallet,1,899,390
+S01035,2024-04-26,North,Grocery,Coffee Pack,6,399,220
+S01036,2024-04-06,North,Fashion,Jacket,3,2999,1600
+S01037,2024-04-13,South,Grocery,Olive Oil,1,799,470
+S01038,2024-04-20,West,Home,Desk Organizer,6,699,300
+S01039,2024-04-27,East,Beauty,Hair Dryer,3,1799,900
+S01040,2024-04-07,North,Electronics,Wireless Mouse,1,799,420
+S01041,2024-05-14,South,Beauty,Body Lotion,6,399,170
+S01042,2024-05-21,West,Electronics,Keyboard,3,1499,820
+S01043,2024-05-01,West,Fashion,T-Shirt,1,699,280
+S01044,2024-05-08,East,Grocery,Breakfast Cereal,6,249,130
+S01045,2024-05-15,North,Home,Storage Box,3,399,180
+S01046,2024-05-22,South,Grocery,Green Tea,1,349,160
+S01047,2024-05-02,West,Home,Office Chair,6,6499,4200
+S01048,2024-05-09,East,Beauty,Face Wash,3,299,120
+S01049,2024-05-16,North,Electronics,Headphones,1,2199,1100
+S01050,2024-05-23,North,Fashion,Running Shoes,6,2499,1350
+S01051,2024-06-03,South,Electronics,Monitor,3,11999,8500
+S01052,2024-06-10,West,Fashion,Wallet,1,899,390
+S01053,2024-06-17,East,Grocery,Coffee Pack,6,399,220
+S01054,2024-06-24,North,Home,Water Bottle,3,499,210
+S01055,2024-06-04,South,Beauty,Skin Serum,1,899,420
+S01056,2024-06-11,West,Home,Desk Lamp,6,1299,700
+S01057,2024-06-18,West,Beauty,Body Lotion,3,399,170
+S01058,2024-06-25,East,Electronics,Keyboard,1,1499,820
+S01059,2024-06-05,North,Fashion,T-Shirt,6,699,280
+S01060,2024-06-12,South,Grocery,Breakfast Cereal,3,249,130
+S01061,2024-07-19,West,Fashion,Backpack,1,1899,950
+S01062,2024-07-26,East,Grocery,Protein Bar Box,6,599,320
+S01063,2024-07-06,North,Home,Storage Box,3,399,180
+S01064,2024-07-13,North,Beauty,Sunscreen,1,549,240
+S01065,2024-07-20,South,Electronics,USB Hub,6,999,510
+S01066,2024-07-27,West,Beauty,Face Wash,3,299,120
+S01067,2024-07-07,East,Electronics,Monitor,1,11999,8500
+S01068,2024-07-14,North,Fashion,Wallet,6,899,390
+S01069,2024-07-21,South,Grocery,Coffee Pack,3,399,220
+S01070,2024-07-01,West,Home,Water Bottle,1,499,210
+S01071,2024-08-08,West,Grocery,Olive Oil,6,799,470
+S01072,2024-08-15,East,Home,Desk Organizer,3,699,300
+S01073,2024-08-22,North,Beauty,Hair Dryer,1,1799,900
+S01074,2024-08-02,South,Electronics,Wireless Mouse,6,799,420
+S01075,2024-08-09,West,Fashion,Jacket,3,2999,1600
+S01076,2024-08-16,East,Electronics,Keyboard,1,1499,820
+S01077,2024-08-23,North,Fashion,T-Shirt,6,699,280
+S01078,2024-08-03,North,Grocery,Protein Bar Box,3,599,320
+S01079,2024-08-10,South,Home,Storage Box,1,399,180
+S01080,2024-08-17,West,Beauty,Sunscreen,6,549,240
+S01081,2024-09-24,East,Home,Office Chair,3,6499,4200
+S01082,2024-09-04,North,Beauty,Face Wash,1,299,120
+S01083,2024-09-11,South,Electronics,Headphones,6,2199,1100
+S01084,2024-09-18,West,Fashion,Running Shoes,3,2499,1350
+S01085,2024-09-25,West,Grocery,Green Tea,1,349,160
+S01086,2024-09-05,East,Fashion,Wallet,6,899,390
+S01087,2024-09-12,North,Grocery,Coffee Pack,3,399,220
+S01088,2024-09-19,South,Home,Water Bottle,1,499,210
+S01089,2024-09-26,West,Beauty,Hair Dryer,6,1799,900
+S01090,2024-09-06,East,Electronics,Wireless Mouse,3,799,420
+S01091,2024-10-13,North,Beauty,Body Lotion,1,399,170
+S01092,2024-10-20,North,Electronics,Keyboard,6,1499,820
+S01093,2024-10-27,South,Fashion,T-Shirt,3,699,280
+S01094,2024-10-07,West,Grocery,Breakfast Cereal,1,249,130
+S01095,2024-10-14,East,Home,Desk Lamp,6,1299,700
+S01096,2024-10-21,North,Grocery,Protein Bar Box,3,599,320
+S01097,2024-10-01,South,Home,Storage Box,1,399,180
+S01098,2024-10-08,West,Beauty,Sunscreen,6,549,240
+S01099,2024-10-15,West,Electronics,USB Hub,3,999,510
+S01100,2024-10-22,East,Fashion,Running Shoes,1,2499,1350
+S01101,2024-11-02,North,Electronics,Monitor,6,11999,8500
+S01102,2024-11-09,South,Fashion,Wallet,3,899,390
+S01103,2024-11-16,West,Grocery,Coffee Pack,1,399,220
+S01104,2024-11-23,East,Home,Water Bottle,6,499,210
+S01105,2024-11-03,North,Beauty,Skin Serum,3,899,420
+S01106,2024-11-10,North,Home,Desk Organizer,1,699,300
+S01107,2024-11-17,South,Beauty,Hair Dryer,6,1799,900
+S01108,2024-11-24,West,Electronics,Wireless Mouse,3,799,420
+S01109,2024-11-04,East,Fashion,Jacket,1,2999,1600
+S01110,2024-11-11,North,Grocery,Olive Oil,6,799,470
+S01111,2024-12-18,South,Fashion,Backpack,3,1899,950
+S01112,2024-12-25,West,Grocery,Protein Bar Box,1,599,320
+S01113,2024-12-05,West,Home,Storage Box,6,399,180
+S01114,2024-12-12,East,Beauty,Sunscreen,3,549,240
+S01115,2024-12-19,North,Electronics,USB Hub,1,999,510
+S01116,2024-12-26,South,Beauty,Face Wash,6,299,120
+S01117,2024-12-06,West,Electronics,Headphones,3,2199,1100
+S01118,2024-12-13,East,Fashion,Running Shoes,1,2499,1350
+S01119,2024-12-20,North,Grocery,Green Tea,6,349,160
+S01120,2024-12-27,North,Home,Office Chair,3,6499,4200
+S01121,2025-01-07,South,Grocery,Coffee Pack,1,413,228
+S01122,2025-01-14,West,Home,Desk Organizer,6,723,311
+S01123,2025-01-21,East,Beauty,Hair Dryer,3,1862,931
+S01124,2025-01-01,North,Electronics,Wireless Mouse,1,827,435
+S01125,2025-01-08,South,Fashion,Jacket,6,3104,1656
+S01126,2025-01-15,West,Electronics,Keyboard,3,1551,849
+S01127,2025-01-22,West,Fashion,T-Shirt,1,723,290
+S01128,2025-01-02,East,Grocery,Breakfast Cereal,6,258,135
+S01129,2025-01-09,North,Home,Desk Lamp,3,1344,725
+S01130,2025-01-16,South,Beauty,Body Lotion,1,413,176
+S01131,2025-02-23,West,Home,Storage Box,6,413,186
+S01132,2025-02-03,East,Beauty,Sunscreen,3,568,248
+S01133,2025-02-10,North,Electronics,Headphones,1,2276,1139
+S01134,2025-02-17,North,Fashion,Running Shoes,6,2586,1397
+S01135,2025-02-24,South,Grocery,Green Tea,3,361,166
+S01136,2025-02-04,West,Fashion,Wallet,1,930,404
+S01137,2025-02-11,East,Grocery,Coffee Pack,6,413,228
+S01138,2025-02-18,North,Home,Water Bottle,3,516,217
+S01139,2025-02-25,South,Beauty,Skin Serum,1,930,435
+S01140,2025-02-05,West,Electronics,Monitor,6,12419,8798
+S01141,2025-03-12,West,Beauty,Hair Dryer,3,1862,931
+S01142,2025-03-19,East,Electronics,Wireless Mouse,1,827,435
+S01143,2025-03-26,North,Fashion,Jacket,6,3104,1656
+S01144,2025-03-06,South,Grocery,Breakfast Cereal,3,258,135
+S01145,2025-03-13,West,Home,Desk Lamp,1,1344,725
+S01146,2025-03-20,East,Grocery,Protein Bar Box,6,620,331
+S01147,2025-03-27,North,Home,Storage Box,3,413,186
+S01148,2025-03-07,North,Beauty,Sunscreen,1,568,248
+S01149,2025-03-14,South,Electronics,USB Hub,6,1034,528
+S01150,2025-03-21,West,Fashion,Backpack,3,1965,983
+S01151,2025-04-01,East,Electronics,Headphones,1,2276,1139
+S01152,2025-04-08,North,Fashion,Running Shoes,6,2586,1397
+S01153,2025-04-15,South,Grocery,Green Tea,3,361,166
+S01154,2025-04-22,West,Home,Office Chair,1,6726,4347
+S01155,2025-04-02,West,Beauty,Skin Serum,6,930,435
+S01156,2025-04-09,East,Home,Desk Organizer,3,723,311
+S01157,2025-04-16,North,Beauty,Hair Dryer,1,1862,931
+S01158,2025-04-23,South,Electronics,Wireless Mouse,6,827,435
+S01159,2025-04-03,West,Fashion,Jacket,3,3104,1656
+S01160,2025-04-10,East,Grocery,Olive Oil,1,827,486
+S01161,2025-05-17,North,Fashion,T-Shirt,6,723,290
+S01162,2025-05-24,North,Grocery,Breakfast Cereal,3,258,135
+S01163,2025-05-04,South,Home,Desk Lamp,1,1344,725
+S01164,2025-05-11,West,Beauty,Body Lotion,6,413,176
+S01165,2025-05-18,East,Electronics,Keyboard,3,1551,849
+S01166,2025-05-25,North,Beauty,Face Wash,1,309,124
+S01167,2025-05-05,South,Electronics,Headphones,6,2276,1139
+S01168,2025-05-12,West,Fashion,Running Shoes,3,2586,1397
+S01169,2025-05-19,West,Grocery,Green Tea,1,361,166
+S01170,2025-05-26,East,Home,Office Chair,6,6726,4347
+S01171,2025-06-06,North,Grocery,Coffee Pack,3,413,228
+S01172,2025-06-13,South,Home,Water Bottle,1,516,217
+S01173,2025-06-20,West,Beauty,Skin Serum,6,930,435
+S01174,2025-06-27,East,Electronics,Monitor,3,12419,8798
+S01175,2025-06-07,North,Fashion,Wallet,1,930,404
+S01176,2025-06-14,North,Electronics,Wireless Mouse,6,827,435
+S01177,2025-06-21,South,Fashion,T-Shirt,3,723,290
+S01178,2025-06-01,West,Grocery,Breakfast Cereal,1,258,135
+S01179,2025-06-08,East,Home,Desk Lamp,6,1344,725
+S01180,2025-06-15,North,Beauty,Body Lotion,3,413,176
+S01181,2025-07-22,South,Home,Storage Box,1,413,186
+S01182,2025-07-02,West,Beauty,Sunscreen,6,568,248
+S01183,2025-07-09,West,Electronics,USB Hub,3,1034,528
+S01184,2025-07-16,East,Fashion,Backpack,1,1965,983
+S01185,2025-07-23,North,Grocery,Protein Bar Box,6,620,331
+S01186,2025-07-03,South,Fashion,Running Shoes,3,2586,1397
+S01187,2025-07-10,West,Grocery,Green Tea,1,361,166
+S01188,2025-07-17,East,Home,Water Bottle,6,516,217
+S01189,2025-07-24,North,Beauty,Skin Serum,3,930,435
+S01190,2025-07-04,North,Electronics,Monitor,1,12419,8798
+S01191,2025-08-11,South,Beauty,Hair Dryer,6,1862,931
+S01192,2025-08-18,West,Electronics,Wireless Mouse,3,827,435
+S01193,2025-08-25,East,Fashion,Jacket,1,3104,1656
+S01194,2025-08-05,North,Grocery,Olive Oil,6,827,486
+S01195,2025-08-12,South,Home,Desk Organizer,3,723,311
+S01196,2025-08-19,West,Grocery,Breakfast Cereal,1,258,135
+S01197,2025-08-26,West,Home,Desk Lamp,6,1344,725
+S01198,2025-08-06,East,Beauty,Body Lotion,3,413,176
+S01199,2025-08-13,North,Electronics,USB Hub,1,1034,528
+S01200,2025-08-20,South,Fashion,Backpack,6,1965,983
+S01201,2025-09-27,West,Electronics,Headphones,3,2276,1139
+S01202,2025-09-07,East,Fashion,Running Shoes,1,2586,1397
+S01203,2025-09-14,North,Grocery,Green Tea,6,361,166
+S01204,2025-09-21,North,Home,Office Chair,3,6726,4347
+S01205,2025-09-01,South,Beauty,Face Wash,1,309,124
+S01206,2025-09-08,West,Home,Water Bottle,6,516,217
+S01207,2025-09-15,East,Beauty,Skin Serum,3,930,435
+S01208,2025-09-22,North,Electronics,Monitor,1,12419,8798
+S01209,2025-09-02,South,Fashion,Wallet,6,930,404
+S01210,2025-09-09,West,Grocery,Olive Oil,3,827,486
+S01211,2025-10-16,West,Fashion,T-Shirt,1,723,290
+S01212,2025-10-23,East,Grocery,Breakfast Cereal,6,258,135
+S01213,2025-10-03,North,Home,Desk Lamp,3,1344,725
+S01214,2025-10-10,South,Beauty,Body Lotion,1,413,176
+S01215,2025-10-17,West,Electronics,Keyboard,6,1551,849
+S01216,2025-10-24,East,Beauty,Sunscreen,3,568,248
+S01217,2025-10-04,North,Electronics,USB Hub,1,1034,528
+S01218,2025-10-11,North,Fashion,Backpack,6,1965,983
+S01219,2025-10-18,South,Grocery,Protein Bar Box,3,620,331
+S01220,2025-10-25,West,Home,Storage Box,1,413,186
+S01221,2025-11-05,East,Grocery,Coffee Pack,6,413,228
+S01222,2025-11-12,North,Home,Water Bottle,3,516,217
+S01223,2025-11-19,South,Beauty,Skin Serum,1,930,435
+S01224,2025-11-26,West,Electronics,Monitor,6,12419,8798
+S01225,2025-11-06,West,Fashion,Wallet,3,930,404
+S01226,2025-11-13,East,Electronics,Wireless Mouse,1,827,435
+S01227,2025-11-20,North,Fashion,Jacket,6,3104,1656
+S01228,2025-11-27,South,Grocery,Olive Oil,3,827,486
+S01229,2025-11-07,West,Home,Desk Organizer,1,723,311
+S01230,2025-11-14,East,Beauty,Hair Dryer,6,1862,931
+S01231,2025-12-21,North,Home,Desk Lamp,3,1344,725
+S01232,2025-12-01,North,Beauty,Sunscreen,1,568,248
+S01233,2025-12-08,South,Electronics,USB Hub,6,1034,528
+S01234,2025-12-15,West,Fashion,Backpack,3,1965,983
+S01235,2025-12-22,East,Grocery,Protein Bar Box,1,620,331
+S01236,2025-12-02,North,Fashion,Running Shoes,6,2586,1397
+S01237,2025-12-09,South,Grocery,Green Tea,3,361,166
+S01238,2025-12-16,West,Home,Office Chair,1,6726,4347
+S01239,2025-12-23,West,Beauty,Face Wash,6,309,124
+S01240,2025-12-03,East,Electronics,Headphones,3,2276,1139
