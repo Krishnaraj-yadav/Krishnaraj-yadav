@@ -7,10 +7,10 @@
 Sales leaders need a single view of revenue, order volume, average order value, target attainment, product mix and monthly trends.
 
 ## Dashboard specification
-- Executive KPI cards: Net Sales, Orders, AOV, Target Attainment, YoY Growth.
-- Trend page: monthly sales, prior-year comparison and target line.
+- Executive KPI cards: Net Sales, Orders, AOV, Gross Profit and Gross Margin %.
+- Trend page: monthly sales and month-over-month movement. Prior-year comparison requires additional years of data.
 - Product page: category contribution, top products and margin.
-- Geography page: region performance and under-target markets.
+- Geography page: region performance and regional contribution.
 - Drill-through: product/customer/region detail with filters preserved.
 
 ## Included assets
