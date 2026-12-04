@@ -1,0 +1,9 @@
+{
+  "report_date": "2026-12-04",
+  "source": "portfolio_demo",
+  "kpis": [
+    {"name": "revenue_vs_target_pct", "value": 82.5, "threshold": 90, "direction": "below"},
+    {"name": "order_cancellation_pct", "value": 4.2, "threshold": 5, "direction": "above"},
+    {"name": "data_quality_pass_pct", "value": 99.1, "threshold": 98, "direction": "below"}
+  ]
+}
