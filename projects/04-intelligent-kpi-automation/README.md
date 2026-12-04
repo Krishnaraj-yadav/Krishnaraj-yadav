@@ -20,6 +20,7 @@ Import `workflows/kpi_threshold_monitor.json` into n8n. Configure the webhook pa
 ```bash
 python src/evaluate_kpis.py examples/sample_payload.json
 python -m unittest -v test_evaluate_kpis.py
+python -m unittest -v test_evaluate_kpis.py
 ```
 
 ## Safety and evidence
