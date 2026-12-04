@@ -24,6 +24,10 @@ jobs:
       - name: Install dependencies
         run: python -m pip install -r requirements.txt
 
+      - name: Test retail customer intelligence
+        working-directory: projects/01-retail-customer-intelligence
+        run: python -m unittest -v test_analyze_retail.py
+
       - name: Test customer cohort analysis
         working-directory: projects/05-customer-retention-cohorts
         run: python -m unittest -v test_cohort_analysis.py
@@ -31,6 +35,16 @@ jobs:
       - name: Test workforce attrition analysis
         working-directory: projects/06-workforce-attrition
         run: python -m unittest -v test_workforce_analysis.py
+
+      - name: Test civil infrastructure GIS screening
+        working-directory: projects/03-civil-infrastructure-gis
+        run: |
+          python -m pip install -r requirements.txt
+          python -m unittest -v test_site_screening.py
+
+      - name: Test KPI automation evaluator
+        working-directory: projects/04-intelligent-kpi-automation
+        run: python -m unittest -v test_evaluate_kpis.py
 
       - name: Test supplier scorecard
         working-directory: projects/07-supplier-procurement-scorecard
