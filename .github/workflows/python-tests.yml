@@ -1,0 +1,41 @@
+name: Python project checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  unit-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+          cache-dependency-path: requirements.txt
+
+      - name: Install dependencies
+        run: python -m pip install -r requirements.txt
+
+      - name: Test customer cohort analysis
+        working-directory: projects/05-customer-retention-cohorts
+        run: python -m unittest -v test_cohort_analysis.py
+
+      - name: Test workforce attrition analysis
+        working-directory: projects/06-workforce-attrition
+        run: python -m unittest -v test_workforce_analysis.py
+
+      - name: Test supplier scorecard
+        working-directory: projects/07-supplier-procurement-scorecard
+        run: python -m unittest -v test_supplier_scorecard.py
+
+      - name: Test support SLA monitor
+        working-directory: projects/08-support-sla-monitor
+        run: python -m unittest -v test_support_sla_monitor.py
