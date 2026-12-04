@@ -28,6 +28,10 @@ jobs:
         working-directory: projects/01-retail-customer-intelligence
         run: python -m unittest -v test_analyze_retail.py
 
+      - name: Test sales dataset integrity
+        working-directory: projects/02-sales-performance-bi
+        run: python -m unittest -v test_sales_data.py
+
       - name: Test customer cohort analysis
         working-directory: projects/05-customer-retention-cohorts
         run: python -m unittest -v test_cohort_analysis.py
