@@ -52,6 +52,7 @@ def scorecard(df):
         & (d["rejected_units"] >= 0)
         & (d["rejected_units"] <= d["received_units"])
         & (d["unit_price"] >= 0)
+        & (d["promised_date"] >= d["order_date"])
         & (d["received_date"] >= d["order_date"])
     ].copy()
 
