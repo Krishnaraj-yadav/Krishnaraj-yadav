@@ -1,6 +1,8 @@
 # Krishnaraj Yadav
 ### Business Analyst | Data Analyst | BI & AI Automation
 
+**[Open my portfolio website](https://krishnaraj-yadav.github.io/Krishnaraj-yadav/)** · [GitHub profile](https://github.com/Krishnaraj-yadav)
+
 MMS Business Analytics candidate with a B.E. in Civil Engineering and hands-on internship/project experience across business analysis, retail customer intelligence, engineering operations and workflow automation.
 
 I use **SQL, Python (Pandas), Power BI, Excel and n8n** to turn operational data into measurable business insights and repeatable workflows.
@@ -26,6 +28,10 @@ SQL · Python · Pandas · Power BI · Excel · n8n · AI agents · APIs/webhook
 | [02 — Sales Performance BI](projects/02-sales-performance-bi/) | Executive KPI reporting and sales performance monitoring | Power BI, DAX, SQL |
 | [03 — Civil Infrastructure Site Intelligence](projects/03-civil-infrastructure-gis/) | GIS-based infrastructure screening and site suitability | Python, GeoPandas, QGIS |
 | [04 — Intelligent KPI Alert Automation](projects/04-intelligent-kpi-automation/) | Automated KPI threshold monitoring and exception alerts | n8n, Webhooks, Python |
+| [05 — Customer Retention & Cohorts](projects/05-customer-retention-cohorts/) | Repeat purchase, cohort retention and customer value | Python, Pandas |
+| [06 — Workforce Attrition Insights](projects/06-workforce-attrition/) | Descriptive workforce and attrition KPI analysis | Python, Pandas |
+| [07 — Supplier Procurement Scorecard](projects/07-supplier-procurement-scorecard/) | Delivery, quality, lead time and spend performance | Python, Pandas |
+| [08 — Customer Support SLA Monitor](projects/08-support-sla-monitor/) | Ticket backlog, response and resolution SLA reporting | Python, Pandas |
 
 ## How to run
 Each project folder includes its own README, reproducible sample data or data-generation script, implementation files, and limitations/evidence notes. All included demonstration data is synthetic unless explicitly identified otherwise.
