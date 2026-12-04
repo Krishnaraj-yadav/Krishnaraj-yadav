@@ -34,7 +34,7 @@ SQL · Python · Pandas · Power BI · Excel · n8n · AI agents · APIs/webhook
 | [08 — Customer Support SLA Monitor](projects/08-support-sla-monitor/) | Ticket backlog, response and resolution SLA reporting | Python, Pandas |
 
 ## Reproducibility and tests
-Each project folder includes a README, implementation and limitations. Projects 01 and 03–08 include automated `unittest` checks; Project 02 includes SQL, DAX and a Power BI build guide. Start with [TESTING.md](TESTING.md) for Windows-friendly setup and test commands. All included demonstration data is synthetic unless explicitly identified otherwise.
+Each project folder includes a README, implementation and limitations. Projects 01 and 03–08 include automated `unittest` checks; Project 02 includes a two-year synthetic sales dataset, SQL, DAX, a Power BI build guide and dataset integrity tests. Start with [TESTING.md](TESTING.md) for Windows-friendly setup and test commands. All included demonstration data is synthetic unless explicitly identified otherwise.
 
 ## Portfolio principles
 - No confidential employer, internship, customer or project data is published.
