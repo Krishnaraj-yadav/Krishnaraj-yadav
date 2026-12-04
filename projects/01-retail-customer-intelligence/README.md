@@ -15,9 +15,10 @@ Retail teams need a consistent view of order outcomes, delivered revenue, averag
 
 ## Run
 ```bash
-python -m pip install -r requirements.txt
+python -m pip install -r ../../requirements.txt
 python src/generate_data.py
 python src/analyze_retail.py
+python -m unittest -v test_analyze_retail.py
 ```
 
 Outputs are written to `data/generated/` and `outputs/`.
