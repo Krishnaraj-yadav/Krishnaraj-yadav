@@ -17,7 +17,7 @@ The script checks required columns, parses dates and numeric fields, removes dup
 
 ## Run
 ```bash
-pip install -r requirements.txt
+pip install -r ../../requirements.txt
 python supplier_scorecard.py
 python -m unittest test_supplier_scorecard.py
 ```
