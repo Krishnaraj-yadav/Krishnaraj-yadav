@@ -1,0 +1,26 @@
+# 02 — Sales Performance Command Center
+
+**Role alignment:** BI Analyst · Data Analyst · Business Analyst  
+**Tools:** Power BI, DAX, SQL, Excel
+
+## Business problem
+Sales leaders need a single view of revenue, order volume, average order value, target attainment, product mix and monthly trends.
+
+## Dashboard specification
+- Executive KPI cards: Net Sales, Orders, AOV, Target Attainment, YoY Growth.
+- Trend page: monthly sales, prior-year comparison and target line.
+- Product page: category contribution, top products and margin.
+- Geography page: region performance and under-target markets.
+- Drill-through: product/customer/region detail with filters preserved.
+
+## Included assets
+- `data/sales_sample.csv`: synthetic sample sales records.
+- `sql/sales_model.sql`: sample PostgreSQL schema and analytical queries.
+- `dax/measures.dax`: reusable DAX measure starter pack.
+- `docs/dashboard_build_guide.md`: model and report build instructions.
+
+## Build in Power BI Desktop
+Import the CSV, create a Date table, establish one-to-many relationships, add the DAX measures and build the four report pages described above. Save the finished report as `Sales_Performance_Command_Center.pbix`.
+
+## Limitations
+The CSV is synthetic. A PBIX binary is not included; the repository contains the reproducible data, DAX and build specification so the report can be recreated in Power BI Desktop.
