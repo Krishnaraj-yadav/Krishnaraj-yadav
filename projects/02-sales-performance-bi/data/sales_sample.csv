@@ -1,0 +1,16 @@
+order_id,order_date,region,category,product,quantity,unit_price,unit_cost
+S1001,2025-01-05,West,Electronics,Wireless Mouse,3,799,420
+S1002,2025-01-09,South,Home,Desk Lamp,2,1299,700
+S1003,2025-01-16,North,Fashion,Backpack,1,1899,950
+S1004,2025-02-03,West,Electronics,Keyboard,2,1499,820
+S1005,2025-02-11,East,Home,Storage Box,5,399,180
+S1006,2025-02-20,South,Fashion,Running Shoes,1,2499,1350
+S1007,2025-03-02,North,Electronics,USB Hub,4,999,510
+S1008,2025-03-14,West,Home,Office Chair,1,6499,4200
+S1009,2025-03-25,East,Electronics,Headphones,2,2199,1100
+S1010,2025-04-08,South,Home,Water Bottle,6,499,210
+S1011,2025-04-17,North,Fashion,Wallet,3,899,390
+S1012,2025-04-26,West,Electronics,Monitor,1,11999,8500
+S1013,2025-05-04,East,Home,Desk Organizer,4,699,300
+S1014,2025-05-15,South,Electronics,Webcam,2,3299,1700
+S1015,2025-05-29,North,Fashion,Jacket,1,2999,1600
