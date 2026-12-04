@@ -5,43 +5,76 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "data" / "generated" / "retail_orders.csv"
 OUT = ROOT / "outputs"
-OUT.mkdir(exist_ok=True)
-if not SOURCE.exists():
-    raise SystemExit("Run: python src/generate_data.py")
+REQUIRED = {"order_id", "customer_id", "order_date", "order_amount", "status"}
+VALID_STATUSES = {"Delivered", "Returned", "Cancelled", "Pending"}
 
-df = pd.read_csv(SOURCE, parse_dates=["order_date"])
-checks = {
-    "row_count": len(df),
-    "duplicate_order_ids": int(df["order_id"].duplicated().sum()),
-    "missing_cells": int(df.isna().sum().sum()),
-    "non_positive_amounts": int((df["order_amount"] <= 0).sum()),
-    "unknown_statuses": int((~df["status"].isin(["Delivered", "Returned", "Cancelled", "Pending"])).sum()),
-}
-if checks["duplicate_order_ids"] or checks["missing_cells"] or checks["non_positive_amounts"] or checks["unknown_statuses"]:
-    raise ValueError(f"Data quality checks failed: {checks}")
 
-df["month"] = df["order_date"].dt.to_period("M").astype(str)
-monthly = df.groupby("month").apply(lambda g: pd.Series({
-    "total_orders": len(g),
-    "delivered_orders": int((g.status == "Delivered").sum()),
-    "returned_orders": int((g.status == "Returned").sum()),
-    "cancelled_orders": int((g.status == "Cancelled").sum()),
-    "pending_orders": int((g.status == "Pending").sum()),
-    "delivered_revenue": round(g.loc[g.status == "Delivered", "order_amount"].sum(), 2),
-})).reset_index()
-monthly["delivered_aov"] = (monthly.delivered_revenue / monthly.delivered_orders).round(2)
-monthly["return_rate"] = (monthly.returned_orders / (monthly.returned_orders + monthly.delivered_orders)).round(4)
-monthly["cancellation_rate"] = (monthly.cancelled_orders / monthly.total_orders).round(4)
-monthly["pending_rate"] = (monthly.pending_orders / monthly.total_orders).round(4)
-monthly.to_csv(OUT / "monthly_kpis.csv", index=False)
+def analyze(df):
+    missing_columns = REQUIRED.difference(df.columns)
+    if missing_columns:
+        raise ValueError(f"Missing required columns: {', '.join(sorted(missing_columns))}")
 
-customer = df.groupby("customer_id").agg(
-    orders=("order_id", "count"),
-    delivered_revenue=("order_amount", lambda s: round(s[df.loc[s.index, "status"].eq("Delivered")].sum(), 2)),
-    last_order_date=("order_date", "max"),
-).reset_index()
-customer.to_csv(OUT / "customer_summary.csv", index=False)
-pd.DataFrame([checks]).to_csv(OUT / "data_quality_checks.csv", index=False)
-print("PASS — synthetic retail dataset validated")
-print(monthly.tail(3).to_string(index=False))
-print(f"Outputs: {OUT}")
+    d = df.copy()
+    d["order_date"] = pd.to_datetime(d["order_date"], errors="coerce")
+    d["order_amount"] = pd.to_numeric(d["order_amount"], errors="coerce")
+    checks = {
+        "row_count": len(d),
+        "duplicate_order_ids": int(d["order_id"].duplicated().sum()),
+        "missing_required_values": int(d[list(REQUIRED)].isna().sum().sum()),
+        "invalid_dates": int(d["order_date"].isna().sum()),
+        "non_positive_amounts": int((d["order_amount"] <= 0).sum()),
+        "unknown_statuses": int((~d["status"].isin(VALID_STATUSES)).sum()),
+    }
+    if d.empty:
+        raise ValueError("Retail input contains no rows.")
+    if any(checks[k] for k in checks if k != "row_count"):
+        raise ValueError(f"Data quality checks failed: {checks}")
+
+    d["month"] = d["order_date"].dt.to_period("M").astype(str)
+    rows = []
+    for month, group in d.groupby("month"):
+        delivered = group["status"].eq("Delivered")
+        returned = group["status"].eq("Returned")
+        cancelled = group["status"].eq("Cancelled")
+        pending = group["status"].eq("Pending")
+        delivered_count = int(delivered.sum())
+        returned_count = int(returned.sum())
+        rows.append({
+            "month": month,
+            "total_orders": len(group),
+            "delivered_orders": delivered_count,
+            "returned_orders": returned_count,
+            "cancelled_orders": int(cancelled.sum()),
+            "pending_orders": int(pending.sum()),
+            "delivered_revenue": round(float(group.loc[delivered, "order_amount"].sum()), 2),
+            "delivered_aov": round(float(group.loc[delivered, "order_amount"].sum()) / delivered_count, 2) if delivered_count else 0.0,
+            "return_rate": round(returned_count / (returned_count + delivered_count), 4) if returned_count + delivered_count else 0.0,
+            "cancellation_rate": round(float(cancelled.mean()), 4),
+            "pending_rate": round(float(pending.mean()), 4),
+        })
+    monthly = pd.DataFrame(rows)
+    customer = d.assign(
+        delivered_amount=d["order_amount"].where(d["status"].eq("Delivered"), 0)
+    ).groupby("customer_id").agg(
+        orders=("order_id", "nunique"),
+        delivered_revenue=("delivered_amount", "sum"),
+        last_order_date=("order_date", "max"),
+    ).reset_index()
+    return checks, monthly, customer
+
+
+def main():
+    if not SOURCE.exists():
+        raise SystemExit("Run: python src/generate_data.py")
+    OUT.mkdir(exist_ok=True)
+    checks, monthly, customer = analyze(pd.read_csv(SOURCE))
+    monthly.to_csv(OUT / "monthly_kpis.csv", index=False)
+    customer.to_csv(OUT / "customer_summary.csv", index=False)
+    pd.DataFrame([checks]).to_csv(OUT / "data_quality_checks.csv", index=False)
+    print("PASS — synthetic retail dataset validated")
+    print(monthly.tail(3).to_string(index=False))
+    print(f"Outputs: {OUT}")
+
+
+if __name__ == "__main__":
+    main()
