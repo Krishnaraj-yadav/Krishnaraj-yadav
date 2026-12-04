@@ -28,7 +28,7 @@ monthly = df.groupby("month").apply(lambda g: pd.Series({
     "cancelled_orders": int((g.status == "Cancelled").sum()),
     "pending_orders": int((g.status == "Pending").sum()),
     "delivered_revenue": round(g.loc[g.status == "Delivered", "order_amount"].sum(), 2),
-}), include_groups=False).reset_index()
+})).reset_index()
 monthly["delivered_aov"] = (monthly.delivered_revenue / monthly.delivered_orders).round(2)
 monthly["return_rate"] = (monthly.returned_orders / (monthly.returned_orders + monthly.delivered_orders)).round(4)
 monthly["cancellation_rate"] = (monthly.cancelled_orders / monthly.total_orders).round(4)
