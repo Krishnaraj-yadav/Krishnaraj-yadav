@@ -19,7 +19,10 @@ Import `workflows/kpi_threshold_monitor.json` into n8n. Configure the webhook pa
 ## Local logic test
 ```bash
 python src/evaluate_kpis.py examples/sample_payload.json
+python -m unittest -v test_evaluate_kpis.py
 ```
 
 ## Safety and evidence
+The local Python evaluator validates required fields, supported comparison directions and finite numeric values. Four unit tests cover breach detection, all-clear results and invalid payloads. The n8n workflow independently validates the incoming webhook payload; keep its validation rules aligned with the Python evaluator.
+
 The workflow is a starter template. No live notification credentials or external accounts are embedded. It has not been deployed to a production n8n instance. Configure authentication, retries, logging, alert ownership and data retention before production use.
