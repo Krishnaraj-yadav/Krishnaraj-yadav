@@ -20,6 +20,7 @@ Sales leaders need a single view of revenue, order volume, average order value, 
 - `sql/sales_model.sql`: sample PostgreSQL schema and analytical queries.
 - `dax/measures.dax`: reusable DAX measure starter pack.
 - `docs/dashboard_build_guide.md`: model and report build instructions.
+- `docs/data_dictionary.md`: field definitions, grain and KPI formulas.
 
 ## Build in Power BI Desktop
 Import the CSV, create a Date table, establish one-to-many relationships, add the DAX measures and build the four report pages described above. Save the finished report as `Sales_Performance_Command_Center.pbix`.
