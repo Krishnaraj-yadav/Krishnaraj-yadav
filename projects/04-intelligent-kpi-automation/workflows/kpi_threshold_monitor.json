@@ -1,0 +1,82 @@
+{
+  "name": "Portfolio Demo - KPI Threshold Monitor",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "portfolio-kpi-monitor",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "webhook-kpi",
+      "name": "Receive KPI Payload",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        240,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const payload = $input.first().json.body ?? $input.first().json;\nconst required = ['report_date', 'kpis'];\nfor (const key of required) { if (payload[key] === undefined) throw new Error(`Missing required field: ${key}`); }\nif (!Array.isArray(payload.kpis)) throw new Error('kpis must be an array');\nconst alerts = [];\nfor (const kpi of payload.kpis) {\n  if (!kpi.name || !['below','above'].includes(kpi.direction) || !Number.isFinite(Number(kpi.value)) || !Number.isFinite(Number(kpi.threshold))) throw new Error(`Invalid KPI definition: ${JSON.stringify(kpi)}`);\n  const value = Number(kpi.value), threshold = Number(kpi.threshold);\n  const isBreached = kpi.direction === 'below' ? value < threshold : value > threshold;\n  if (isBreached) alerts.push({kpi:kpi.name,value,threshold,direction:kpi.direction,severity:'warning'});\n}\nreturn [{json:{report_date:payload.report_date,source:payload.source ?? 'unspecified',alert_count:alerts.length,alerts,status:alerts.length?'ATTENTION_REQUIRED':'ALL_CLEAR'}}];"
+      },
+      "id": "code-evaluate",
+      "name": "Validate & Evaluate Thresholds",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        500,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ $json }}",
+        "options": {}
+      },
+      "id": "respond",
+      "name": "Return KPI Result",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        760,
+        300
+      ]
+    }
+  ],
+  "connections": {
+    "Receive KPI Payload": {
+      "main": [
+        [
+          {
+            "node": "Validate & Evaluate Thresholds",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate & Evaluate Thresholds": {
+      "main": [
+        [
+          {
+            "node": "Return KPI Result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "portfolio-demo-v1",
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "tags": []
+}
