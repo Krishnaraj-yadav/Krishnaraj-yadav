@@ -29,4 +29,4 @@ python -m unittest test_support_sla_monitor.py
 - Add scheduled n8n checks and notify owners when SLA risk crosses a threshold.
 
 ## Limitations
-Synthetic ticket records and illustrative SLA thresholds only. The keyword categoriser is a transparent baseline, not a trained NLP model. No real customer messages are included. This demo does not calculate business-hour calendars or contractual pause rules.
+Synthetic ticket records and illustrative SLA thresholds only. No real customer messages are included. This demo does not calculate business-hour calendars or contractual pause rules.
