@@ -16,7 +16,7 @@ The script checks required columns, standardises priority and status labels, rem
 
 ## Run
 ```bash
-pip install -r requirements.txt
+pip install -r ../../requirements.txt
 python support_sla_monitor.py
 python -m unittest test_support_sla_monitor.py
 ```
