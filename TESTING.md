@@ -38,11 +38,12 @@ Run each test command from its project folder so the local module imports resolv
 Run each command from its project folder after installing the dependencies noted below:
 
 - Project 01: `python -m unittest -v test_analyze_retail.py` (root `requirements.txt` is sufficient).
+- Project 02: `python -m unittest -v test_sales_data.py` (uses Python standard library only).
 - Project 03: `pip install -r requirements.txt`, then `python -m unittest -v test_site_screening.py`.
 - Project 04: `python -m unittest -v test_evaluate_kpis.py` (root `requirements.txt` is sufficient).
 - Projects 05–08: use the matching test command listed above; root `requirements.txt` is sufficient.
 
-Project 02 is a Power BI/SQL build specification and currently has no automated Python test suite.
+Project 02 also contains a Power BI/SQL build specification; its Python tests validate the synthetic source dataset, not a rendered PBIX report.
 
 ## What the checks cover
 - Repeatable synthetic data generation for a fixed random seed.
