@@ -33,8 +33,8 @@ SQL · Python · Pandas · Power BI · Excel · n8n · AI agents · APIs/webhook
 | [07 — Supplier Procurement Scorecard](projects/07-supplier-procurement-scorecard/) | Delivery, quality, lead time and spend performance | Python, Pandas |
 | [08 — Customer Support SLA Monitor](projects/08-support-sla-monitor/) | Ticket backlog, response and resolution SLA reporting | Python, Pandas |
 
-## How to run
-Each project folder includes its own README, reproducible sample data or data-generation script, implementation files, and limitations/evidence notes. All included demonstration data is synthetic unless explicitly identified otherwise.
+## Reproducibility and tests
+Each project folder includes a README, implementation and limitations. The four newer Python demos include automated `unittest` checks. Start with [TESTING.md](TESTING.md) for Windows-friendly setup and test commands. All included demonstration data is synthetic unless explicitly identified otherwise.
 
 ## Portfolio principles
 - No confidential employer, internship, customer or project data is published.
