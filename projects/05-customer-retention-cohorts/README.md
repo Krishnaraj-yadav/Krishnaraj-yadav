@@ -13,14 +13,12 @@ Are customers returning after their first purchase, and which acquisition cohort
 - Highlight customers and cohorts that may need retention attention.
 
 ## Run
+From this project folder:
 ```bash
-python -m venv .venv
-# Activate the environment, then:
-pip install pandas numpy
+pip install -r ../../requirements.txt
 python cohort_analysis.py
+python -m unittest -v test_cohort_analysis.py
 ```
-
-The script prints cohort-level retention and customer summary tables. Extend it by exporting the cohort matrix to CSV or connecting the output to Power BI.
 
 ## KPI definitions
 - **Cohort:** month of a customer's first observed order.
@@ -28,5 +26,8 @@ The script prints cohort-level retention and customer summary tables. Extend it 
 - **Retention rate:** active customers in a cohort-period divided by the original cohort size.
 - **Average order value:** revenue divided by number of orders.
 
+## Quality checks
+The test suite checks fixed-seed reproducibility, retention bounds, the initial cohort-period retention value, and customer summary measures.
+
 ## Limitations
-All records are synthetic and randomly generated with a fixed seed. This is a learning/demo model, not a forecast or a production customer scoring system.
+All records are synthetic and randomly generated with a fixed seed. The script does not model acquisition channels, refunds, churn labels or lifetime value forecasts. This is a learning/demo model, not a production customer scoring system.
