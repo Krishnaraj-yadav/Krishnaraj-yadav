@@ -1,0 +1,15 @@
+Net Sales = SUMX(Sales, Sales[quantity] * Sales[unit_price])
+Total Cost = SUMX(Sales, Sales[quantity] * Sales[unit_cost])
+Gross Profit = [Net Sales] - [Total Cost]
+Gross Margin % = DIVIDE([Gross Profit], [Net Sales], 0)
+Total Orders = DISTINCTCOUNT(Sales[order_id])
+Units Sold = SUM(Sales[quantity])
+Average Order Value = DIVIDE([Net Sales], [Total Orders], 0)
+Sales Previous Month =
+CALCULATE([Net Sales], DATEADD('Date'[Date], -1, MONTH))
+MoM Growth % =
+DIVIDE([Net Sales] - [Sales Previous Month], [Sales Previous Month], 0)
+Sales Previous Year =
+CALCULATE([Net Sales], SAMEPERIODLASTYEAR('Date'[Date]))
+YoY Growth % =
+DIVIDE([Net Sales] - [Sales Previous Year], [Sales Previous Year], 0)
