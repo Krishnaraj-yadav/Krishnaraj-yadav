@@ -3,6 +3,8 @@
 **Role alignment:** BI Analyst · Data Analyst · Business Analyst  
 **Tools:** Power BI, DAX, SQL, Excel
 
+**Dataset:** 240 deterministic synthetic order records spanning January 2024–December 2025.
+
 ## Business problem
 Sales leaders need a single view of revenue, order volume, average order value, target attainment, product mix and monthly trends.
 
@@ -23,4 +25,4 @@ Sales leaders need a single view of revenue, order volume, average order value, 
 Import the CSV, create a Date table, establish one-to-many relationships, add the DAX measures and build the four report pages described above. Save the finished report as `Sales_Performance_Command_Center.pbix`.
 
 ## Limitations
-The CSV is synthetic. A PBIX binary is not included; the repository contains the reproducible data, DAX and build specification so the report can be recreated in Power BI Desktop.
+The CSV is synthetic and spans two calendar years so year-over-year measures can be demonstrated. A PBIX binary is not included; the repository contains the reproducible data, DAX and build specification so the report can be recreated in Power BI Desktop.
