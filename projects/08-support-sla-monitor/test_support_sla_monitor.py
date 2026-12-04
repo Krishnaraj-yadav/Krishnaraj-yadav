@@ -12,16 +12,15 @@ class SupportSlaTests(unittest.TestCase):
         self.assertEqual(overall["tickets"], len(data))
         self.assertLessEqual(overall["open_backlog"], overall["tickets"])
         self.assertEqual(overall["response_sla_denominator"], overall["tickets"])
-        self.assertLessEqual(overall["resolved_tickets_with_duration"], overall["tickets"])
-        self.assertTrue(overall["response_sla_attainment"] <= 1)
+        expected_resolved = int((data["status"].eq("Resolved") & data["resolution_hours"].notna()).sum())
+        self.assertEqual(overall["resolved_tickets_with_duration"], expected_resolved)
+        self.assertTrue(0 <= overall["response_sla_attainment"] <= 1)
         self.assertIn("resolution_sla_attainment", by_category.columns)
 
-    def test_unresolved_tickets_are_not_in_resolution_denominator(self):
-        data = make_tickets()
-        overall, _ = report(data)
-        unresolved = data["status"].ne("Resolved").sum()
-        self.assertGreaterEqual(unresolved, 0)
-        self.assertLessEqual(overall["resolved_tickets_with_duration"], len(data) - int(unresolved) + 1)
+    def test_missing_required_column_raises_error(self):
+        import pandas as pd
+        with self.assertRaisesRegex(ValueError, "Missing required columns"):
+            report(pd.DataFrame({"ticket_id": ["T1"]}))
 
 
 if __name__ == "__main__":
